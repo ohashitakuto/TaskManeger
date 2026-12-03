@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>タスク一覧 メイン画面</title>
+</head>
+<body>
+	<h1>タスク一覧</h1>
+	<form id = "delete" action = "/delete" method = post></form>	
+	<form id = "checkUpdate" action = "/checkUpdate" method = post></form>	
+	
+		<table>
+			<tr th:each="task:${tasklist}">
+				<td><strong th:text="${task.title}"></strong></td>
+				<td th:text="${task.date}"></td>
+				<td th:text="${task.msg}"></td>
+				<!-- name,Controllerで受け取る変数名　value,実際に送信する値
+				     th:textはタグの中に文字を表示。th:valueはvalue属性に値を設定する 
+				     th:checked="${task.completed == 1}"はcompleteが1の時つまりチェックを押していた時はチェックがつくようにする。  -->
+					 
+				<td><input type = "checkbox" name = "completed" th:value = "${task.no}" th:checked="${task.completed == 1}" form = "checkUpdate" />完了 </td>
+				<td><input type = "checkbox" name = "deletecheck" th:value = "${task.no}" form = "delete"/>削除 </td>
+				
+				<td>
+					<form action = "/edit" method = "post">
+					<!--th:eachの中でかつformの外に  <input type = "hidden" name = "no" th:value = "${task.no}">
+						があることによって1つのformに複数のhideenが紐づいてしまう
+						その場合はタスクの数だけタスクnoが/editに送信されてしまい
+						/editの引数はint noのため最初に受け取った一番上のタスクしか表示されなくなってしまう。
+						そのためedit formのみth:eachの中に作成することによってタスクごとにformが作成される-->
+				    <input type = "hidden" name = "no" th:value = "${task.no}">
+				    <input type = "submit" value = "編集">
+				    </form>
+				</td>
+				
+				
+			</tr>
+		</table><br/>
+		
+		<input type = "submit" value = "保存" form = "checkUpdate"></br>
+				
+		<input type = "submit" value = "チェック済みを削除" form = "delete"></br>
+		
+		
+		
+		<a href="/add">タスクの追加</a>
+	
+		
+		
+		
+		<a href="/login">ログアウト</a>
+	
+</body>
+</html>

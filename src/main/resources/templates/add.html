@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>タスクの追加</title>
+</head>
+<body>
+	<h1>タスクの追加</h1>
+	<form action = "/taskregister" method = "post" >
+	タイトル：<input type = "text" name = "title" size = "30" /> <br/>
+	期日：<input type =	"date" name = "date" /> <br/>
+	備考 <br/>
+	<textarea name ="msg" rows = "10" cols = "20"></textarea><br/>
+	<input type = "submit" value = "保存" /> <br/>
+		
+		<a href="/tasklist">タスク一覧に戻る</a>
+		
+	</form>
+</body>
+</html>

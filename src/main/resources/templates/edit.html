@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<h1>タスクの編集 </h1>
+	<form action = "/update" method = post>
+		<table>
+			<tr>
+			<td><input type = "text" name = "newtitle" th:value = "${editlist.title}"></td>
+			<td><input type = "date" name = "newdate" th:value = "${editlist.date}"></td>
+			<td><input type = "text" name = "newmsg" th:value = "${editlist.msg}"></td>
+			<td><input type = "hidden" name = "no" th:value = "${editlist.no}"></td>
+			</tr>
+		</table>
+		<input type = "submit" value = "編集内容の保存"></br>
+		<a href="/tasklist">戻る</a>
+	</form>
+
+</body>
+</html>
